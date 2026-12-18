@@ -1,0 +1,90 @@
+{
+  "grid_points": 2601,
+  "difference": "compensated minus uncompensated",
+  "uncompensated": {
+    "checkpoint": "case4/logs/horizon_no_apply_40_20_20_20_step10_2000k_gpu_resume1900k/1216_125620/agent-2000000",
+    "sha256": "4ddc57d5013d8dfa462915f337d2aa849a93a133adce4ecb62b772a6767f160a"
+  },
+  "compensated": {
+    "checkpoint": "case5/logs/horizon_apply_40_20_20_20_step10_2000k/1129_172005/agent-2000000",
+    "sha256": "423994626cb3182d4d63278a5e03cfcdc1a3e3848b640e85c22cf68a68d41ba7"
+  },
+  "actor": {
+    "minimum": -1.0,
+    "maximum": -1.0,
+    "mean": -1.0,
+    "std": 0.0,
+    "distribution": [
+      {
+        "value": -1.0,
+        "count": 2601
+      }
+    ]
+  },
+  "generator": {
+    "mean_without": 0.5796003918929099,
+    "mean_with": 0.7603513630295387,
+    "minimum_without": 2.8881346224807203e-05,
+    "minimum_with": 0.029038023203611374,
+    "mean_difference": 0.18075097113662877,
+    "mean_absolute_difference": 0.18297097732003156,
+    "max_absolute_difference": 0.7817275244742632,
+    "increased_points": 2156,
+    "decreased_points": 445,
+    "unchanged_points": 0,
+    "maximum_increase": {
+      "difference": 0.7817275244742632,
+      "pm_mw": 414.0,
+      "ratio": 0.20800000000000002
+    },
+    "maximum_decrease": {
+      "difference": -0.04620087146759033,
+      "pm_mw": 393.0,
+      "ratio": 0.08
+    }
+  },
+  "motor": {
+    "mean_without": 0.6287010517395655,
+    "mean_with": 0.8230371096130977,
+    "minimum_without": 0.0005178183200769126,
+    "minimum_with": 0.08669902384281158,
+    "mean_difference": 0.19433605787353228,
+    "mean_absolute_difference": 0.19462930094697775,
+    "max_absolute_difference": 0.776551365852356,
+    "increased_points": 2228,
+    "decreased_points": 373,
+    "unchanged_points": 0,
+    "maximum_increase": {
+      "difference": 0.776551365852356,
+      "pm_mw": 408.0,
+      "ratio": 0.264
+    },
+    "maximum_decrease": {
+      "difference": -0.03449207544326782,
+      "pm_mw": 450.0,
+      "ratio": 0.096
+    }
+  },
+  "min_across_hazards": {
+    "mean_without": 0.5353395238706421,
+    "mean_with": 0.7375952664738387,
+    "minimum_without": 2.8881346224807203e-05,
+    "minimum_with": 0.029038023203611374,
+    "mean_difference": 0.2022557426031966,
+    "mean_absolute_difference": 0.20388150280702338,
+    "max_absolute_difference": 0.7817275244742632,
+    "increased_points": 2198,
+    "decreased_points": 403,
+    "unchanged_points": 0,
+    "maximum_increase": {
+      "difference": 0.7817275244742632,
+      "pm_mw": 414.0,
+      "ratio": 0.20800000000000002
+    },
+    "maximum_decrease": {
+      "difference": -0.04620087146759033,
+      "pm_mw": 393.0,
+      "ratio": 0.08
+    }
+  }
+}

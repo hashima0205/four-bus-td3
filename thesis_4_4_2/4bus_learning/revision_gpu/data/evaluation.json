@@ -1,0 +1,19 @@
+{
+  "initial_state": "nominal observation with no added noise (A)",
+  "reference": "independent MC with operating-condition noise, 200 trials per grid point",
+  "evaluation_duration_after_opening_s": 380,
+  "action_input": 0,
+  "critic": "minimum of twins",
+  "traditional_schedule": "replacement",
+  "stage_switch_episode_boundaries": [
+    800000,
+    1200000,
+    1600000
+  ],
+  "stage_end_times_s": [
+    100.0,
+    200.0,
+    300.0,
+    390.0
+  ]
+}

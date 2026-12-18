@@ -1,0 +1,167 @@
+{
+  "seed": 11,
+  "episodes": 2000000,
+  "num_workers": 36,
+  "case": 1,
+  "reward_mode": "mechanism_specific_stop_when_any_unsafe",
+  "state_profile": "legacy7",
+  "time_state_divisor": 100.0,
+  "time_state_mode": "remaining",
+  "check_params": [
+    "V4",
+    "Eqp",
+    "Xoxl",
+    "t"
+  ],
+  "act_key": [
+    "ΔV3o"
+  ],
+  "dt": 1.0,
+  "T_pre": 10.0,
+  "T": 390.0,
+  "max_action": 1.0,
+  "actor_learning_rate": 1e-05,
+  "critic_learning_rate": 0.0001,
+  "discount": 1.0,
+  "replay_memory_size": 200000,
+  "replay_memory_min": 2000,
+  "minibatch_size": 64,
+  "actions_enabled": true,
+  "exploration_noise": 0.1,
+  "pm_min": 300.0,
+  "pm_max": 450.0,
+  "motor_ratio_min": 0.0,
+  "motor_ratio_max": 0.4,
+  "p0_mean": 1500.0,
+  "p0_std": 0.0,
+  "motor_ratio_std": 0.0,
+  "angle_limit": 10.0,
+  "slip_limit": 1.0,
+  "initialization_max_retries": 100,
+  "tau": 0.005,
+  "policy_noise": 0.2,
+  "noise_clip": 0.5,
+  "policy_freq": 4,
+  "updates_per_transition": 0.0,
+  "twin_target_mode": "mean",
+  "mc_window": 100,
+  "save_freq": 100000,
+  "progress_interval": 1000,
+  "worker_timeout": 1800.0,
+  "log_dir": "case5/logs/horizon_apply_40_20_20_20_step10_2000k",
+  "hidden_units_override": [
+    32,
+    32
+  ],
+  "refresh_frequency": 100,
+  "measurement_p0_std": 15.0,
+  "measurement_ratio_std": 0.05,
+  "parameter_mode": "nominal_input_noisy_simulation",
+  "nominal_initial_state": "Not computed or supplied to NN",
+  "simulation_initial_state": "Single perturbed equilibrium; same dynamic observation source at reset and step",
+  "perturbation_frequency": "Once per initialization attempt; held for episode",
+  "observation_parameters": "Nominal P0/ratio on every step; no additional observation noise",
+  "mc_conditioning": "Nominal P0/ratio group keys; NN uses each actual physical dynamic initial state",
+  "random_streams": "Independent streams per rollout ID; failed attempts add a retry seed",
+  "state_names": [
+    "V4",
+    "Eqp",
+    "Xoxl",
+    "time_remaining",
+    "Pm_pu",
+    "P0_pu",
+    "motor_ratio"
+  ],
+  "hidden_units": [
+    32,
+    32
+  ],
+  "initial_dynamic_state_mode": "physical",
+  "experiment": "Case 5",
+  "learning_method": "td3",
+  "action_settings": {
+    "act_on": true,
+    "act_key": [
+      "ΔV3o"
+    ],
+    "action_dim": 1,
+    "max_action": 1.0,
+    "dt": 1.0,
+    "ltc": {
+      "V3o_initial_pu": 1.0,
+      "V3o_min_pu": 0.9,
+      "V3o_max_pu": 1.1,
+      "delta_V3o_pu_per_action_unit": 0.1,
+      "update_rule": "V3o = clamp(V3o + action / 10, 0.9, 1.1)"
+    },
+    "exploration": {
+      "warmup_transitions": 2000,
+      "warmup_distribution": "Uniform[0, 1)",
+      "policy_noise_distribution": "Normal(mean=0, std=0.1)",
+      "policy_action_clip": [
+        -1.0,
+        1.0
+      ]
+    },
+    "td3": {
+      "target_policy_noise_std": 0.2,
+      "target_policy_noise_clip": 0.5,
+      "policy_update_frequency": 4
+    },
+    "source": {
+      "training": "VoltageStability/main_training_TD3.py",
+      "agent": "VoltageStability/agent/TD3.py",
+      "simulator": "VoltageStability/VoltageStabilityExample.jl",
+      "example_run": "VoltageStability/logs/TD3/training_150k.log",
+      "example_run_checkpoint": "VoltageStability/logs/TD3/case1/1e-05_1e-05/0901_1617/agent-149999",
+      "example_run_motor_ratio": 0.0
+    },
+    "policy_noise_mean": 0.0,
+    "policy_noise_std": 0.1
+  },
+  "action_settings_file": "action_settings_main01.json",
+  "entrypoint": "case5/train_actions.py",
+  "run_command": [
+    "python",
+    "-B",
+    "case5/train_actions.py",
+    "--settings",
+    "action_settings_main01.json",
+    "--seed",
+    "11",
+    "--episodes",
+    "2000000",
+    "--workers",
+    "36",
+    "--stage-percentages",
+    "40",
+    "20",
+    "20",
+    "--log-dir",
+    "case5/logs/horizon_apply_40_20_20_20_step10_2000k"
+  ],
+  "horizon_stages": [
+    {
+      "end_time_s": 100.0,
+      "end_episode": 800000
+    },
+    {
+      "end_time_s": 200.0,
+      "end_episode": 1200000
+    },
+    {
+      "end_time_s": 300.0,
+      "end_episode": 1600000
+    },
+    {
+      "end_time_s": 390.0,
+      "end_episode": 2000000
+    }
+  ],
+  "critic_update_interval_steps": 10,
+  "solver_max_retries": 20,
+  "apply_actions": true,
+  "requested_save_freq": 100000,
+  "minimum_checkpoint_points": 10,
+  "scheduler": "asynchronous_no_barrier"
+}

@@ -1,0 +1,38 @@
+{
+  "act_on": true,
+  "act_key": [
+    "ΔV3o"
+  ],
+  "action_dim": 1,
+  "max_action": 1.0,
+  "dt": 1.0,
+  "ltc": {
+    "V3o_initial_pu": 1.0,
+    "V3o_min_pu": 0.9,
+    "V3o_max_pu": 1.1,
+    "delta_V3o_pu_per_action_unit": 0.1,
+    "update_rule": "V3o = clamp(V3o + action / 10, 0.9, 1.1)"
+  },
+  "exploration": {
+    "warmup_transitions": 2000,
+    "warmup_distribution": "Uniform[0, 1)",
+    "policy_noise_distribution": "Normal(mean=0, std=0.1)",
+    "policy_action_clip": [
+      -1.0,
+      1.0
+    ]
+  },
+  "td3": {
+    "target_policy_noise_std": 0.2,
+    "target_policy_noise_clip": 0.5,
+    "policy_update_frequency": 4
+  },
+  "source": {
+    "training": "VoltageStability/main_training_TD3.py",
+    "agent": "VoltageStability/agent/TD3.py",
+    "simulator": "VoltageStability/VoltageStabilityExample.jl",
+    "example_run": "VoltageStability/logs/TD3/training_150k.log",
+    "example_run_checkpoint": "VoltageStability/logs/TD3/case1/1e-05_1e-05/0901_1617/agent-149999",
+    "example_run_motor_ratio": 0.0
+  }
+}
